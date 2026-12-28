@@ -72,9 +72,7 @@ button{font:inherit}
       <g clip-path="url(#horseClip)">
         <rect x="55" y="10" width="330" height="310" fill="#090909"/>
         <rect id="waterFill" x="55" y="320" width="330" height="0" fill="url(#water)" opacity=".94"/>
-        <path id="wave" d="M55 300 Q95 288 135 300 T215 300 T295 300 T375 300 L375 320 L55 320Z" fill="#ffe4a5" opacity=".35">
-          <animate attributeName="d" dur="3.2s" repeatCount="indefinite" values="M55 300 Q95 288 135 300 T215 300 T295 300 T375 300 L375 320 L55 320Z;M55 300 Q95 312 135 300 T215 300 T295 300 T375 300 L375 320 L55 320Z;M55 300 Q95 288 135 300 T215 300 T295 300 T375 300 L375 320 L55 320Z"/>
-        </path>
+        <g id="waveGroup" transform="translate(0 320)"><path id="wave" d="M55 0 Q95 -12 135 0 T215 0 T295 0 T375 0 L375 20 L55 20Z" fill="#ffe4a5" opacity=".42"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.8s" repeatCount="indefinite"/></path></g>
       </g>
       <path d="M83 313 C65 294 68 267 82 243 C91 225 106 207 111 188 C116 165 105 144 116 119 C126 96 151 81 178 72 C195 66 211 55 224 38 L232 13 L250 38 L271 43 L286 64 L307 77 L301 96 L282 107 L263 103 L251 91 L244 111 C251 132 267 151 281 164 L309 151 C325 143 337 144 348 157 L369 181 L362 198 L345 185 L329 170 L305 181 L278 198 C269 217 251 233 233 240 L230 313 L204 313 L194 250 L168 247 L154 313 L128 313 L132 238 C119 249 111 268 110 289 L111 313 Z" fill="none" stroke="url(#stroke)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
       <path d="M224 38 Q201 18 180 32 Q202 29 212 51 M238 39 Q251 17 269 24 M178 73 Q155 52 137 62 Q154 61 165 81 M169 79 Q142 68 124 86" fill="none" stroke="#e8ad55" stroke-width="2.5" stroke-linecap="round"/>
@@ -124,10 +122,10 @@ function money(n){return Number(n||0).toFixed(2)+" ₼"}
 function today(){return data.days[todayKey()]||0}
 function render(){
  const count=today(),daily=count*PER_CIG;
- $("savedLabel").textContent=Math.round(data.saved).toLocaleString("az-AZ")+" ₼";
+ $("savedLabel").textContent=Number(data.saved).toLocaleString("az-AZ",{maximumFractionDigits:2})+" ₼";
  $("trackFill").style.width=Math.min(100,data.saved/GOAL*100)+"%";
  const h=$("waterFill"),height=Math.max(0,Math.min(310,data.saved/GOAL*310));
- h.setAttribute("y",String(320-height));h.setAttribute("height",String(height));
+ h.setAttribute("y",String(320-height));h.setAttribute("height",String(height));$("waveGroup").setAttribute("transform","translate(0 "+(320-height)+")");
  $("todayCount").textContent=count;
  $("todayCost").textContent=money(daily);
  $("allCost").textContent=money(data.allCost);
