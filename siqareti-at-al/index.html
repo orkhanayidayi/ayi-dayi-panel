@@ -74,7 +74,7 @@ button{font:inherit}
         <rect id="waterFill" x="26" y="374" width="348" height="0" fill="url(#water)" opacity=".96"/>
         <g id="waveGroup" transform="translate(0 320)"><path id="wave" d="M0 0 Q50 -12 100 0 T200 0 T300 0 T400 0 L400 20 L0 20Z" fill="#ffe4a5" opacity=".42"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.8s" repeatCount="indefinite"/></path></g>
       </g>
-      <circle cx="200" cy="200" r="174" fill="none" stroke="url(#stroke)" stroke-width="3"/>
+      <circle cx="200" cy="200" r="174" fill="none" stroke="#e7a844" stroke-width="3"/>
     </svg>
   </div>
 
@@ -122,8 +122,8 @@ function render(){
  const count=today(),daily=count*PER_CIG;
  $("savedLabel").textContent=Number(data.saved).toLocaleString("az-AZ",{maximumFractionDigits:2})+" ₼";
  $("trackFill").style.width=Math.min(100,data.saved/GOAL*100)+"%";
- const h=$("waterFill"),height=Math.max(0,Math.min(552,data.saved/GOAL*552));
- h.setAttribute("y",String(552-height));h.setAttribute("height",String(height));$("waveGroup").setAttribute("transform","translate(0 "+(552-height)+")");
+ const h=$("waterFill"),height=Math.max(0,Math.min(348,data.saved/GOAL*348));
+ h.setAttribute("y",String(374-height));h.setAttribute("height",String(height));$("waveGroup").setAttribute("transform","translate(0 "+(374-height)+")");
  $("todayCount").textContent=count;
  $("todayCost").textContent=money(daily);
  $("allCost").textContent=money(data.allCost);
