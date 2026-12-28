@@ -62,21 +62,19 @@ button{font:inherit}
   </header>
 
   <div class="horse-wrap" aria-label="At alma hədəfinin dolma göstəricisi">
-    <svg class="horse" viewBox="0 0 654 552" role="img" aria-label="Pul yığıldıqca aşağıdan yuxarı dolan at">
+    <svg class="horse" viewBox="0 0 400 400" role="img" aria-label="Pul yığıldıqca aşağıdan yuxarı dolan dairə">
       <defs>
         <linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".22" stop-color="#eeb34f"/><stop offset="1" stop-color="#9a5c1c"/></linearGradient>
-        <linearGradient id="stroke" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#e7a844"/><stop offset="1" stop-color="#a96c29"/></linearGradient>
-        <clipPath id="horseClip"><path d="M 29 7 L 26 13 L 26 21 L 33 39 L 20 63 L 17 73 L 18 84 L 22 76 L 24 79 L 24 91 L 20 107 L 10 127 L 5 141 L 5 157 L 8 163 L 20 175 L 26 178 L 31 178 L 36 176 L 40 172 L 48 156 L 94 129 L 104 139 L 143 196 L 156 226 L 162 256 L 172 274 L 191 293 L 194 299 L 200 321 L 211 344 L 232 426 L 237 461 L 237 480 L 231 496 L 218 513 L 208 531 L 222 535 L 245 535 L 255 526 L 260 512 L 257 497 L 251 474 L 248 449 L 246 413 L 248 368 L 257 388 L 269 423 L 282 466 L 289 491 L 286 506 L 279 520 L 277 532 L 293 534 L 314 533 L 321 525 L 316 512 L 307 500 L 305 483 L 300 460 L 291 414 L 284 367 L 282 345 L 313 343 L 345 338 L 379 331 L 411 321 L 438 310 L 451 307 L 459 312 L 463 319 L 476 318 L 488 313 L 502 324 L 514 338 L 522 359 L 527 389 L 529 417 L 524 446 L 515 478 L 504 507 L 488 522 L 472 530 L 465 541 L 466 548 L 485 550 L 504 545 L 511 534 L 521 531 L 527 519 L 535 495 L 546 467 L 557 440 L 559 420 L 555 402 L 568 412 L 579 428 L 583 451 L 588 474 L 594 494 L 597 480 L 596 462 L 603 482 L 610 501 L 615 518 L 617 538 L 621 552 L 632 548 L 645 536 L 650 526 L 647 515 L 637 505 L 632 485 L 625 458 L 620 429 L 616 398 L 613 367 L 611 333 L 610 292 L 608 253 L 602 213 L 592 186 L 574 166 L 553 152 L 526 143 L 496 138 L 465 138 L 435 144 L 405 153 L 376 162 L 346 168 L 317 171 L 288 171 L 260 165 L 239 155 L 219 143 L 194 128 L 170 112 L 144 94 L 118 78 L 96 65 L 78 59 L 69 48 L 64 32 L 58 20 L 53 24 L 47 23 L 32 5 Z"/></clipPath>
-        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <clipPath id="horseClip"><circle cx="200" cy="200" r="174"/></clipPath>
+        <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
+      <circle cx="200" cy="200" r="180" fill="#090909" stroke="#e7a844" stroke-width="4" filter="url(#glow)"/>
       <g clip-path="url(#horseClip)">
-        <rect x="0" y="0" width="654" height="552" fill="#090909"/>
-        <rect id="waterFill" x="0" y="552" width="654" height="0" fill="url(#water)" opacity=".94"/>
-        <g id="waveGroup" transform="translate(0 320)"><path id="wave" d="M0 0 Q80 -12 160 0 T320 0 T480 0 T640 0 L654 20 L0 20Z" fill="#ffe4a5" opacity=".42"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.8s" repeatCount="indefinite"/></path></g>
+        <rect x="26" y="26" width="348" height="348" fill="#090909"/>
+        <rect id="waterFill" x="26" y="374" width="348" height="0" fill="url(#water)" opacity=".96"/>
+        <g id="waveGroup" transform="translate(0 320)"><path id="wave" d="M0 0 Q50 -12 100 0 T200 0 T300 0 T400 0 L400 20 L0 20Z" fill="#ffe4a5" opacity=".42"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.8s" repeatCount="indefinite"/></path></g>
       </g>
-      <path d="M 29 7 L 26 13 L 26 21 L 33 39 L 20 63 L 17 73 L 18 84 L 22 76 L 24 79 L 24 91 L 20 107 L 10 127 L 5 141 L 5 157 L 8 163 L 20 175 L 26 178 L 31 178 L 36 176 L 40 172 L 48 156 L 94 129 L 104 139 L 143 196 L 156 226 L 162 256 L 172 274 L 191 293 L 194 299 L 200 321 L 211 344 L 232 426 L 237 461 L 237 480 L 231 496 L 218 513 L 208 531 L 222 535 L 245 535 L 255 526 L 260 512 L 257 497 L 251 474 L 248 449 L 246 413 L 248 368 L 257 388 L 269 423 L 282 466 L 289 491 L 286 506 L 279 520 L 277 532 L 293 534 L 314 533 L 321 525 L 316 512 L 307 500 L 305 483 L 300 460 L 291 414 L 284 367 L 282 345 L 313 343 L 345 338 L 379 331 L 411 321 L 438 310 L 451 307 L 459 312 L 463 319 L 476 318 L 488 313 L 502 324 L 514 338 L 522 359 L 527 389 L 529 417 L 524 446 L 515 478 L 504 507 L 488 522 L 472 530 L 465 541 L 466 548 L 485 550 L 504 545 L 511 534 L 521 531 L 527 519 L 535 495 L 546 467 L 557 440 L 559 420 L 555 402 L 568 412 L 579 428 L 583 451 L 588 474 L 594 494 L 597 480 L 596 462 L 603 482 L 610 501 L 615 518 L 617 538 L 621 552 L 632 548 L 645 536 L 650 526 L 647 515 L 637 505 L 632 485 L 625 458 L 620 429 L 616 398 L 613 367 L 611 333 L 610 292 L 608 253 L 602 213 L 592 186 L 574 166 L 553 152 L 526 143 L 496 138 L 465 138 L 435 144 L 405 153 L 376 162 L 346 168 L 317 171 L 288 171 L 260 165 L 239 155 L 219 143 L 194 128 L 170 112 L 144 94 L 118 78 L 96 65 L 78 59 L 69 48 L 64 32 L 58 20 L 53 24 L 47 23 L 32 5 Z" fill="#090909" stroke="url(#stroke)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
-      <path d="M224 38 Q201 18 180 32 Q202 29 212 51 M238 39 Q251 17 269 24 M178 73 Q155 52 137 62 Q154 61 165 81 M169 79 Q142 68 124 86" fill="none" stroke="#e8ad55" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M290 83 Q298 86 301 82" fill="none" stroke="#ffe2a2" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="200" cy="200" r="174" fill="none" stroke="url(#stroke)" stroke-width="3"/>
     </svg>
   </div>
 
