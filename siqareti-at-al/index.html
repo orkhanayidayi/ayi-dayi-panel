@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#090909">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ATı AL">
+<meta name="apple-mobile-web-app-title" content="Siqareti AT Al">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>Siqareti AT — ATı AL</title>
+<title>Siqareti AT Al</title>
 <style>
 :root{color-scheme:dark;--bg:#090909;--panel:#151311;--gold:#e9ad4e;--gold2:#ffd889;--muted:#9b9286;--line:#403020;--white:#f4eee4}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 22%,#21180d 0,#0c0b09 42%,#070707 100%);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -27,7 +27,7 @@ body{min-height:100svh;display:flex;justify-content:center;padding:env(safe-area
 .track{height:9px;flex:1;background:#24211d;border:1px solid #483721;border-radius:20px;overflow:hidden}
 .track-fill{height:100%;width:0;background:linear-gradient(90deg,#b8792d,#ffda89);border-radius:20px;transition:width .8s ease}
 .goal{font-size:13px;color:#e7c98e;white-space:nowrap}
-.deposit{border:1px solid #5b4122;color:var(--gold2);background:#17120c;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:700;letter-spacing:.2px}
+.money-actions{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}.deposit,.delete-money{border:1px solid #5b4122;color:var(--gold2);background:#17120c;border-radius:99px;padding:9px 16px;font-size:12px;font-weight:750;letter-spacing:.2px;cursor:pointer;touch-action:manipulation}.delete-money{border-color:#654039;color:#e6a49a;background:#170e0d}.deposit:active,.delete-money:active{transform:scale(.97)}
 .stats{display:flex;justify-content:space-between;align-items:center;width:100%;gap:12px;margin-top:2px}
 .stat{background:linear-gradient(145deg,#1b1712,#100f0e);border:1px solid #392b1b;border-radius:16px;padding:10px 13px;flex:1;min-width:0}
 .stat .label{font-size:11px;color:var(--muted);letter-spacing:.4px}
@@ -58,7 +58,7 @@ button{font:inherit}
   <header class="brand" aria-label="Siqareti at, atı al">
     <div class="small">Siqareti</div>
     <span class="at">AT</span>
-    <span class="sub"><b>AT</b>ı AL</span>
+    <span class="sub">Al</span>
   </header>
 
   <div class="horse-wrap" aria-label="At alma hədəfinin dolma göstəricisi">
@@ -85,7 +85,7 @@ button{font:inherit}
     <div class="track"><div class="track-fill" id="trackFill"></div></div>
     <span class="goal">2500 ₼</span>
   </section>
-  <button class="deposit" id="depositBtn" type="button">＋ Pul əlavə et</button>
+  <div class="money-actions"><button class="deposit" id="depositBtn" type="button">＋ Pul əlavə et</button><button class="delete-money" id="deleteMoneyBtn" type="button">− Sil</button></div>
 
   <section class="stats">
     <div class="stat"><div class="label">BU GÜN SİQARET</div><div class="value" id="todayCount">0</div></div>
@@ -146,6 +146,14 @@ $("depositBtn").addEventListener("click",()=>{
  if(raw===null)return;
  const amount=Number(raw.replace(",","."));if(!Number.isFinite(amount)||amount<=0||amount>1000000){showToast("Düzgün məbləğ daxil et");return}
  data.saved=Math.round((data.saved+amount)*100)/100;data.history.push({type:"deposit",amount});save();render();showToast(money(amount)+" at fonduna əlavə olundu");
+});
+$("deleteMoneyBtn").addEventListener("click",()=>{
+ if(Number(data.saved)<=0){showToast("Silinəcək yığım yoxdur");return}
+ const raw=prompt("Yığımdan çıxarmaq istədiyin məbləğ (AZN):","10");
+ if(raw===null)return;
+ const amount=Number(raw.replace(",","."));if(!Number.isFinite(amount)||amount<=0){showToast("Düzgün məbləğ daxil et");return}
+ if(amount>Number(data.saved)){showToast("Bu qədər məbləğ yığımda yoxdur");return}
+ data.saved=Math.round((Number(data.saved)-amount)*100)/100;data.history.push({type:"withdraw",amount});save();render();showToast(money(amount)+" yığımdan silindi");
 });
 render();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
