@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ATı AL">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Siqareti AT — ATı AL</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#151311;--gold:#e9ad4e;--gold2:#ffd889;--muted:#9b9286;--line:#403020;--white:#f4eee4}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 22%,#21180d 0,#0c0b09 42%,#070707 100%);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100svh;display:flex;justify-content:center;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.app{width:min(100%,520px);min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:22px 0 20px;gap:12px}
+.brand{text-align:center;line-height:.98;margin-top:4px;letter-spacing:-1.5px}
+.brand .small{font-size:clamp(24px,7vw,34px);font-weight:750;font-style:italic}
+.brand .at{display:block;color:var(--gold2);font-size:clamp(48px,13vw,66px);font-weight:950;font-style:italic;letter-spacing:-3px;text-shadow:0 0 24px #d88b2b55}
+.brand .sub{display:block;font-size:clamp(20px,6vw,28px);font-weight:850;font-style:italic;letter-spacing:-1px;margin-top:2px}
+.brand .sub b{color:var(--gold)}
+.horse-wrap{width:min(88vw,390px);height:clamp(250px,39vh,340px);position:relative;margin-top:-2px;filter:drop-shadow(0 0 18px #d18b3240)}
+.horse{width:100%;height:100%;overflow:visible}
+.progress{width:100%;display:flex;align-items:center;gap:10px;margin-top:0}
+.amount{font-variant-numeric:tabular-nums;font-size:14px;color:#f2dfbd;white-space:nowrap;border:1px solid #493723;border-radius:99px;padding:9px 12px;background:#100e0c}
+.track{height:9px;flex:1;background:#24211d;border:1px solid #483721;border-radius:20px;overflow:hidden}
+.track-fill{height:100%;width:0;background:linear-gradient(90deg,#b8792d,#ffda89);border-radius:20px;transition:width .8s ease}
+.goal{font-size:13px;color:#e7c98e;white-space:nowrap}
+.deposit{border:1px solid #5b4122;color:var(--gold2);background:#17120c;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:700;letter-spacing:.2px}
+.stats{display:flex;justify-content:space-between;align-items:center;width:100%;gap:12px;margin-top:2px}
+.stat{background:linear-gradient(145deg,#1b1712,#100f0e);border:1px solid #392b1b;border-radius:16px;padding:10px 13px;flex:1;min-width:0}
+.stat .label{font-size:11px;color:var(--muted);letter-spacing:.4px}
+.stat .value{font-size:23px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;margin-top:3px}
+.action-area{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin:12px 0 2px}
+.smoked{min-width:94px;text-align:center}
+.smoked .value{font-size:21px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
+.smoked .label{font-size:10px;color:var(--muted);margin-top:4px}
+.log-btn{width:min(54vw,218px);height:min(54vw,218px);max-height:218px;border-radius:50%;border:2px solid #f6c56d;background:radial-gradient(circle at 50% 40%,#342313 0,#1a140d 55%,#0c0b09 100%);box-shadow:0 0 0 7px #d28b2a18,0 0 34px #e6a43b55,inset 0 0 22px #d99a3a22;color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;touch-action:manipulation;transition:transform .12s,box-shadow .2s}
+.log-btn:active{transform:scale(.96);box-shadow:0 0 0 4px #d28b2a25,0 0 18px #e6a43b55}
+.log-btn .minus{font-size:29px;font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums}
+.log-btn .hint{font-size:12px;color:#e8ddce}
+.log-btn svg{width:43px;height:43px}
+.undo{border:0;background:transparent;color:#8f8374;font-size:11px;text-decoration:underline;padding:8px}
+.footer{margin-top:auto;border:1px solid #332719;background:#100e0c;border-radius:99px;padding:12px 15px;width:100%;display:flex;justify-content:center;align-items:center;gap:10px;text-align:center;color:#e9c98d;font-size:12px;font-style:italic}
+.footer svg{width:23px;height:23px;flex:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#2b2114;border:1px solid #9b6b2e;color:#ffe0a4;padding:10px 15px;border-radius:99px;font-size:13px;transition:.25s;white-space:nowrap;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.coin{position:fixed;z-index:4;pointer-events:none;color:#ffd06f;font-size:18px;font-weight:900;text-shadow:0 0 12px #ffb43c;animation:coinfly .85s ease-out forwards}
+@keyframes coinfly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-115px) rotate(180deg) scale(1.2)}}
+@media(min-height:800px){.app{padding-top:28px;gap:15px}.horse-wrap{height:340px}.action-area{margin-top:18px}}
+@media(max-height:700px){.app{padding-top:10px;gap:7px}.horse-wrap{height:230px}.action-area{margin:2px}.log-btn{width:165px;height:165px}.brand .at{font-size:48px}}
+button{font:inherit}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="brand" aria-label="Siqareti at, atı al">
+    <div class="small">Siqareti</div>
+    <span class="at">AT</span>
+    <span class="sub"><b>AT</b>ı AL</span>
+  </header>
+
+  <div class="horse-wrap" aria-label="At alma hədəfinin dolma göstəricisi">
+    <svg class="horse" viewBox="0 0 420 360" role="img" aria-label="Pul yığıldıqca aşağıdan yuxarı dolan at">
+      <defs>
+        <linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".22" stop-color="#eeb34f"/><stop offset="1" stop-color="#9a5c1c"/></linearGradient>
+        <linearGradient id="stroke" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#e7a844"/><stop offset="1" stop-color="#a96c29"/></linearGradient>
+        <clipPath id="horseClip"><path d="M83 313 C65 294 68 267 82 243 C91 225 106 207 111 188 C116 165 105 144 116 119 C126 96 151 81 178 72 C195 66 211 55 224 38 L232 13 L250 38 L271 43 L286 64 L307 77 L301 96 L282 107 L263 103 L251 91 L244 111 C251 132 267 151 281 164 L309 151 C325 143 337 144 348 157 L369 181 L362 198 L345 185 L329 170 L305 181 L278 198 C269 217 251 233 233 240 L230 313 L204 313 L194 250 L168 247 L154 313 L128 313 L132 238 C119 249 111 268 110 289 L111 313 Z"/></clipPath>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g clip-path="url(#horseClip)">
+        <rect x="55" y="10" width="330" height="310" fill="#090909"/>
+        <rect id="waterFill" x="55" y="320" width="330" height="0" fill="url(#water)" opacity=".94"/>
+        <path id="wave" d="M55 300 Q95 288 135 300 T215 300 T295 300 T375 300 L375 320 L55 320Z" fill="#ffe4a5" opacity=".35">
+          <animate attributeName="d" dur="3.2s" repeatCount="indefinite" values="M55 300 Q95 288 135 300 T215 300 T295 300 T375 300 L375 320 L55 320Z;M55 300 Q95 312 135 300 T215 300 T295 300 T375 300 L375 320 L55 320Z;M55 300 Q95 288 135 300 T215 300 T295 300 T375 300 L375 320 L55 320Z"/>
+        </path>
+      </g>
+      <path d="M83 313 C65 294 68 267 82 243 C91 225 106 207 111 188 C116 165 105 144 116 119 C126 96 151 81 178 72 C195 66 211 55 224 38 L232 13 L250 38 L271 43 L286 64 L307 77 L301 96 L282 107 L263 103 L251 91 L244 111 C251 132 267 151 281 164 L309 151 C325 143 337 144 348 157 L369 181 L362 198 L345 185 L329 170 L305 181 L278 198 C269 217 251 233 233 240 L230 313 L204 313 L194 250 L168 247 L154 313 L128 313 L132 238 C119 249 111 268 110 289 L111 313 Z" fill="none" stroke="url(#stroke)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M224 38 Q201 18 180 32 Q202 29 212 51 M238 39 Q251 17 269 24 M178 73 Q155 52 137 62 Q154 61 165 81 M169 79 Q142 68 124 86" fill="none" stroke="#e8ad55" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M290 83 Q298 86 301 82" fill="none" stroke="#ffe2a2" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <section class="progress" aria-label="Yığım irəliləyişi">
+    <span class="amount" id="savedLabel">0 ₼</span>
+    <div class="track"><div class="track-fill" id="trackFill"></div></div>
+    <span class="goal">2500 ₼</span>
+  </section>
+  <button class="deposit" id="depositBtn" type="button">＋ Pul əlavə et</button>
+
+  <section class="stats">
+    <div class="stat"><div class="label">BU GÜN SİQARET</div><div class="value" id="todayCount">0</div></div>
+    <div class="stat"><div class="label">BU GÜN XƏRC</div><div class="value" id="todayCost">0.00 ₼</div></div>
+  </section>
+
+  <section class="action-area">
+    <div class="smoked"><div class="value" id="allCost">0.00 ₼</div><div class="label">ÜMUMİ SİQARET XƏRCİ</div></div>
+    <button class="log-btn" id="logBtn" type="button" aria-label="Bir siqaret çəkdiyimi qeyd et">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 35h38a5 5 0 0 1 5 5v4H11a5 5 0 0 1 0-10Z" fill="#f2e8d8"/><path d="M49 35h5v9h-5z" fill="#d79a45"/><path d="M33 27c-5-6 5-8 0-14M43 25c-5-6 5-8 0-14" fill="none" stroke="#f2e8d8" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span class="minus">−0.23 ₼</span><span class="hint">Bir siqaret qeyd et</span>
+    </button>
+    <button class="undo" id="undoBtn" type="button" aria-label="Son qeydi geri al">Geri al</button>
+  </section>
+
+  <footer class="footer">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 36c8-5 10-14 13-22 3 7 7 10 13 10-4 3-7 8-8 15M18 17l-7-5m16 9 7-8m-8 18 9 5" fill="none" stroke="#e8ad55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Hər siqaret səni atdan uzaqlaşdırır.
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+const KEY="ayi_at_al_v1";
+const GOAL=2500, PER_CIG=0.23;
+const $=id=>document.getElementById(id);
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fresh=()=>({saved:0,totalCigs:0,allCost:0,days:{},history:[]});
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){data=fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){showToast("Yaddaş doludur. Məlumatı ixrac et.")}}
+function money(n){return Number(n||0).toFixed(2)+" ₼"}
+function today(){return data.days[todayKey()]||0}
+function render(){
+ const count=today(),daily=count*PER_CIG;
+ $("savedLabel").textContent=Math.round(data.saved).toLocaleString("az-AZ")+" ₼";
+ $("trackFill").style.width=Math.min(100,data.saved/GOAL*100)+"%";
+ const h=$("waterFill"),height=Math.max(0,Math.min(310,data.saved/GOAL*310));
+ h.setAttribute("y",String(320-height));h.setAttribute("height",String(height));
+ $("todayCount").textContent=count;
+ $("todayCost").textContent=money(daily);
+ $("allCost").textContent=money(data.allCost);
+}
+let toastTimer;
+function showToast(s){const t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1900)}
+function coins(){const b=$("logBtn").getBoundingClientRect();for(let i=0;i<5;i++){const c=document.createElement("span");c.className="coin";c.textContent="₼";c.style.left=(b.left+b.width/2+(Math.random()-.5)*55)+"px";c.style.top=(b.top+b.height/2)+"px";c.style.setProperty("--dx",((Math.random()-.5)*120)+"px");document.body.appendChild(c);setTimeout(()=>c.remove(),900)}}
+$("logBtn").addEventListener("click",()=>{
+ const k=todayKey();data.days[k]=(data.days[k]||0)+1;data.totalCigs++;data.allCost=Math.round((data.allCost+PER_CIG)*100)/100;
+ data.history.push({type:"cig",day:k});save();render();coins();showToast("−0.23 ₼ — bir siqaret qeydə alındı");
+});
+$("undoBtn").addEventListener("click",()=>{
+ const last=data.history.pop();if(!last||last.type!=="cig"){if(last)data.history.push(last);showToast("Geri alınacaq siqaret qeydi yoxdur");return}
+ data.days[last.day]=Math.max(0,(data.days[last.day]||0)-1);data.totalCigs=Math.max(0,data.totalCigs-1);data.allCost=Math.max(0,Math.round((data.allCost-PER_CIG)*100)/100);save();render();showToast("Son siqaret qeydi geri alındı");
+});
+$("depositBtn").addEventListener("click",()=>{
+ const raw=prompt("At fonuna əlavə etmək istədiyin məbləğ (AZN):","10");
+ if(raw===null)return;
+ const amount=Number(raw.replace(",","."));if(!Number.isFinite(amount)||amount<=0||amount>1000000){showToast("Düzgün məbləğ daxil et");return}
+ data.saved=Math.round((data.saved+amount)*100)/100;data.history.push({type:"deposit",amount});save();render();showToast(money(amount)+" at fonduna əlavə olundu");
+});
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+})();
+</script>
+</body>
+</html>
